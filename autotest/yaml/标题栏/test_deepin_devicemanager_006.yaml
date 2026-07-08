@@ -1,0 +1,36 @@
+name: "通过关闭按钮关闭应用"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 点击界面右上角的“×”按钮
+  
+  预期结果:
+  1. 关闭应用
+module: "标题栏"
+feature: "标题栏"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587733"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "点击关闭按钮"
+    action: element_action
+    ref: titlebar_close_button
+    do: "click"
+    wait_after: 300
+  - name: "验证应用已关闭"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_not_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

@@ -1,0 +1,45 @@
+name: "【驱动管理】去掉驱动管理模块"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 进入设备管理器，检查是否存在驱动管理模块
+  
+  预期结果:
+  1. 不存在驱动管理模块
+module: "设备管理器"
+feature: "驱动管理"
+tags:
+  - "L3"
+vars:
+  xlsx_id: "1957835"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "验证应用启动完成"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "检查驱动管理入口不存在"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: element_not_visible
+        selector:
+          name: "驱动管理"
+          role: "check box"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

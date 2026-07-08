@@ -1,0 +1,43 @@
+name: "帮助手册文档测试"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 点击主菜单，选择帮助
+  2. 查看帮助手册内容
+  
+  预期结果:
+  1. 打开设备管理器的帮助手册界面
+  2. 文档描述的功能完整、内容正确、易于用户浏览、易于用户理解
+module: "主菜单"
+feature: "帮助"
+tags:
+  - "L3"
+vars:
+  xlsx_id: "1587433"
+  case_type: "文档审查"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "打开帮助菜单项"
+    action: main_menu_comb
+    ref: main_menu_help
+    wait: 0.3
+  - name: "等待帮助动作完成"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

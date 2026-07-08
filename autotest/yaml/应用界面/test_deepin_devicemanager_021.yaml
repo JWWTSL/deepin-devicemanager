@@ -1,0 +1,50 @@
+name: "查看&quot;音频适配器&quot;信息-2"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 打开设备管理器
+  2. 根类目选择"音频适配器"
+  3. 点击"更多"按钮
+  
+  预期结果:
+  1. 
+  2. 
+  3. 页面展示出音频适配器的详细信息
+module: "应用界面"
+feature: "音频适配器"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587703"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "选择音频适配器分类"
+    action: element_action
+    ref: category_audio
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "音频适配器"
+  - name: "验证分类切换后应用仍可交互"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

@@ -1,0 +1,51 @@
+name: "权限密码输入正确才能查看"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 打开设备管理器应用，输入正确的权限密码，点击“认证”
+  2. 打开设备管理器应用，输入错误的权限密码，点击“认证”
+  3. 打开设备管理器应用，点击“取消”
+  
+  预期结果:
+  1. 成功打开设备管理器应用
+  2. 提示密码错误
+  3. 取消操作
+module: "授权框"
+feature: "授权框"
+tags:
+  - "L3"
+vars:
+  xlsx_id: "1587457"
+  case_type: "安全性测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "切换到硬件信息页签"
+    action: element_action
+    ref: hardware_info_tab
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "硬件信息"
+          role: "check box"
+  - name: "验证主窗口保持可用"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

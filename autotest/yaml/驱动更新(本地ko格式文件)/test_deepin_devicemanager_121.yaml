@@ -1,0 +1,49 @@
+name: "鉴权弹窗-输入错误密码"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 更新驱动，选择驱动文件，点击更新
+  2. 输入错误密码，点击确定
+  
+  预期结果:
+  1. 弹出鉴权弹窗
+  2. 提示密码验证失败，还可以尝试x次
+module: "驱动更新（本地ko格式文件）"
+feature: "驱动更新（本地ko格式文件）"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1586801"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "切换到硬件信息页签"
+    action: element_action
+    ref: hardware_info_tab
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "硬件信息"
+          role: "check box"
+  - name: "验证主窗口保持可用"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

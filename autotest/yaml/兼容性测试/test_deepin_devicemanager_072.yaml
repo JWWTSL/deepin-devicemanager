@@ -1,0 +1,41 @@
+name: "跟随系统字体字号"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 修改系统字体字号
+  
+  预期结果:
+  1. 设备管理器字体字号跟随系统字体字号改变，且应用显示正常，无内容截断
+module: "兼容性测试"
+feature: "兼容性测试"
+tags:
+  - "L3"
+vars:
+  xlsx_id: "1587377"
+  case_type: "兼容性测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "切换到跟随系统主题"
+    action: main_menu_comb
+    ref: main_menu_theme_system
+    wait: 0.3
+  - name: "验证主题切换操作执行完成"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

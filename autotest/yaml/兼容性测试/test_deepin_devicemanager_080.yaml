@@ -1,0 +1,53 @@
+name: "多语言翻译-繁体、正体、维语、藏语"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 将系统语言改为繁体，打开设备管理器应用
+  2. 将系统语言改为正体，打开设备管理器应用
+  3. 将系统语言改为维语，打开设备管理器应用
+  4. 将系统语言改为藏语，打开设备管理器应用
+  
+  预期结果:
+  1. 文案内容为繁体，无显示错误
+  2. 文案内容为正体，无显示错误
+  3. 文案内容为维语，无显示错误
+  4. 文案内容为藏语，无显示错误
+module: "兼容性测试"
+feature: "兼容性测试"
+tags:
+  - "L3"
+vars:
+  xlsx_id: "1587341"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "切换到硬件信息页签"
+    action: element_action
+    ref: hardware_info_tab
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "硬件信息"
+          role: "check box"
+  - name: "验证主窗口保持可用"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

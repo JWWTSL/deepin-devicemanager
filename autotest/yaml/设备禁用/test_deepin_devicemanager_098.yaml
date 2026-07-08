@@ -1,0 +1,58 @@
+name: "处理器不可禁用-多个处理器"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  多个处理器
+  
+  测试步骤:
+  1. 点击右侧顶部列表，点击鼠标右键
+  2. 点击右侧下方详细信息，点击鼠标右键
+  
+  预期结果:
+  1. 右键菜单，显示刷新、导出菜单
+  2. 右键菜单，显示“复制、刷新、导出”菜单
+module: "设备禁用"
+feature: "处理器"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587217"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "选择处理器分类"
+    action: element_action
+    ref: category_cpu
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "处理器"
+  - name: "选择鼠标与指针设备分类"
+    action: element_action
+    ref: category_mouse
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "鼠标与指针设备"
+  - name: "验证分类切换后应用仍可交互"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

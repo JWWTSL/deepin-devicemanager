@@ -1,0 +1,35 @@
+name: "主菜单中“退出”可以关闭应用"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 点击主菜单，选择退出
+  
+  预期结果:
+  1. 关闭应用
+module: "主菜单"
+feature: "退出"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587725"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "从主菜单退出应用"
+    action: main_menu_comb
+    ref: main_menu_exit
+    wait: 0.3
+  - name: "验证应用已退出"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_not_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

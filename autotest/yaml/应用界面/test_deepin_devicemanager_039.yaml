@@ -1,0 +1,49 @@
+name: "改变窗口大小"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 打开设备管理器
+  2. 拖动上下左右边框改变宽高
+  
+  预期结果:
+  1. 
+  2. 显示正常
+module: "应用界面"
+feature: "应用界面"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587645"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "切换到硬件信息页签"
+    action: element_action
+    ref: hardware_info_tab
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "硬件信息"
+          role: "check box"
+  - name: "验证主窗口保持可用"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

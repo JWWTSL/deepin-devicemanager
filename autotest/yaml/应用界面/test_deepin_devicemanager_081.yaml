@@ -1,0 +1,68 @@
+name: "键盘上、下键切换左侧根目录"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 打开设备管理器-鼠标左键点击根目录“概况”
+  2. 点击键盘方向下键↓
+  3. 点击键盘方向上键↑
+  
+  预期结果:
+  1. 焦点切换到概况
+  2. 左侧根目录依次向下切换，切换到最后一个不可再继续切换
+  3. 左侧根目录依次向上切换，切换到第一个不可再继续切换
+module: "应用界面"
+feature: "概况"
+tags:
+  - "L3"
+vars:
+  xlsx_id: "1587305"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "选择概况分类"
+    action: element_action
+    ref: category_overview
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "概况"
+  - name: "选择鼠标与指针设备分类"
+    action: element_action
+    ref: category_mouse
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "鼠标与指针设备"
+  - name: "选择键盘分类"
+    action: element_action
+    ref: category_keyboard
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "键盘"
+  - name: "验证分类切换后应用仍可交互"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

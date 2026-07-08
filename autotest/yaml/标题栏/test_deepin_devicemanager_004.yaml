@@ -1,0 +1,45 @@
+name: "[010]窗口可以最小化至dock栏"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  窗口最大化显示
+  
+  测试步骤:
+  1. 点击界面右上角的“-”按钮
+  2. 再次点击dock上的设备管理器图标
+  
+  预期结果:
+  1. 设备管理器窗口被最小化，界面被隐藏
+  2. 设备管理器窗口被最大化，界面重新展开
+module: "标题栏"
+feature: "010"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587737"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "点击最小化按钮"
+    action: element_action
+    ref: titlebar_min_button
+    do: "click"
+    wait_after: 300
+  - name: "验证最小化后进程仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

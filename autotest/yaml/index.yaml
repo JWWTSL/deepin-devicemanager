@@ -1,0 +1,2473 @@
+version: 1
+generated_at: "2026-07-08T16:04:21"
+tests:
+- id: test_deepin_devicemanager_000
+  file: "设备管理器/test_deepin_devicemanager_000.yaml"
+  name: "【驱动管理】检查帮助手册中不显示驱动管理模块的描述"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 进入设备管理器，点击主菜单-帮助
+    2. 检查设备管理器的帮助手册内容
+    3. 检查设备管理器的帮助手册中的配图
+    
+    预期结果:
+    1. 进入帮助手册模块
+    2. 不包含驱动管理模块的描述
+    3. 配图中都不包含驱动管理模块
+  module: "设备管理器"
+  feature: "驱动管理"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_001
+  file: "设备管理器/test_deepin_devicemanager_001.yaml"
+  name: "【驱动管理】去掉驱动管理模块"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 进入设备管理器，检查是否存在驱动管理模块
+    
+    预期结果:
+    1. 不存在驱动管理模块
+  module: "设备管理器"
+  feature: "驱动管理"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_002
+  file: "设备管理器/test_deepin_devicemanager_002.yaml"
+  name: "【磐石系统】基于磐石系统，检查驱动更新和安装"
+  description: |
+    前置条件:
+    存在可更新驱动
+    
+    测试步骤:
+    1. 进入设备管理器，选择显示适配器，鼠标右键点击更新驱动
+    2. 选择驱动文件，点击更新
+    
+    预期结果:
+    1. 选择驱动，点击下一步
+    2. 更新成功
+  module: "设备管理器"
+  feature: "磐石系统"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_003
+  file: "启动/test_deepin_devicemanager_003.yaml"
+  name: "[001]能够正常启动应用"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 双击桌面应用图标
+    2. 右击桌面应用图标，点击“打开”
+    3. 打开启动器，点击应用图标
+    4. 打开启动器，右击应用图标，点击“打开”
+    5. 在终端输入命令：deepin-devicemanager,按回车键
+    6. 打开启动器，右击应用图标，点击“开机自动启动”,重启电脑
+    
+    预期结果:
+    1. 
+    2. 
+    3. 
+    4. 
+    5. 
+    6. 重启电脑后应用自动打开
+  module: "启动"
+  feature: "001"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: "skip-重启类场景需要letmego支持"
+- id: test_deepin_devicemanager_004
+  file: "标题栏/test_deepin_devicemanager_004.yaml"
+  name: "[010]窗口可以最小化至dock栏"
+  description: |
+    前置条件:
+    窗口最大化显示
+    
+    测试步骤:
+    1. 点击界面右上角的“-”按钮
+    2. 再次点击dock上的设备管理器图标
+    
+    预期结果:
+    1. 设备管理器窗口被最小化，界面被隐藏
+    2. 设备管理器窗口被最大化，界面重新展开
+  module: "标题栏"
+  feature: "010"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_005
+  file: "标题栏/test_deepin_devicemanager_005.yaml"
+  name: "窗口可以最大化且能还原"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 点击界面右上角的“最大化”按钮
+    2. 点击界面右上角的“向下还原”按钮
+    
+    预期结果:
+    1. 设备管理器窗口被最大化
+    2. 设备管理器窗口被还原至初始窗口
+  module: "标题栏"
+  feature: "标题栏"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_006
+  file: "标题栏/test_deepin_devicemanager_006.yaml"
+  name: "通过关闭按钮关闭应用"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 点击界面右上角的“×”按钮
+    
+    预期结果:
+    1. 关闭应用
+  module: "标题栏"
+  feature: "标题栏"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_007
+  file: "主菜单/test_deepin_devicemanager_007.yaml"
+  name: "主菜单中主题可以改变"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 点击主菜单，选择主题
+    2. 在主题中选择浅色
+    3. 在主题中选择深色
+    4. 在主题中选择跟随系统
+    
+    预期结果:
+    1. 默认“跟随系统”
+    2. 主题变为浅色主题
+    3. 主题变为深色主题
+    4. 主题跟随系统
+  module: "主菜单"
+  feature: "主题"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_008
+  file: "主菜单/test_deepin_devicemanager_008.yaml"
+  name: "主菜单中“帮助”可以打开"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 点击主菜单，选择帮助
+    2. 键盘按F1键
+    
+    预期结果:
+    1. 
+    2. 1&2. 打开设备管理器的帮助手册界面
+  module: "主菜单"
+  feature: "键盘"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_009
+  file: "主菜单/test_deepin_devicemanager_009.yaml"
+  name: "主菜单中“关于”可以查看应用信息"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 点击主菜单，选择关于
+    2. 打开终端，输入apt-cache policy deepin-devicemanager,查看设备管理器的版本
+    
+    预期结果:
+    1. 打开应用关于界面
+    2. 关于中的应用版本显示与命令查看的版本显示一致
+  module: "主菜单"
+  feature: "关于"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_010
+  file: "主菜单/test_deepin_devicemanager_010.yaml"
+  name: "主菜单中“退出”可以关闭应用"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 点击主菜单，选择退出
+    
+    预期结果:
+    1. 关闭应用
+  module: "主菜单"
+  feature: "退出"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_011
+  file: "应用界面/test_deepin_devicemanager_011.yaml"
+  name: "查看&quot;概况&quot;信息"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"概况"
+    
+    预期结果:
+    1. 
+    2. 页面展示设备icon、设备名和其他根类目的名称以及对应信息
+  module: "应用界面"
+  feature: "概况"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_012
+  file: "应用界面/test_deepin_devicemanager_012.yaml"
+  name: "查看&quot;处理器&quot;信息-1"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"处理器"
+    3. 点击一条子类目
+    
+    预期结果:
+    1. 
+    2. 子类目中显示每个核心的基本信息，页面展示每个核心处理器的整体信息
+    3. 页面跳转到对应子类目的信息部分
+  module: "应用界面"
+  feature: "处理器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_013
+  file: "应用界面/test_deepin_devicemanager_013.yaml"
+  name: "查看处理器详细信息"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"处理器"
+    3. 点击"更多"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 页面展示出对应处理器的详细信息
+  module: "应用界面"
+  feature: "处理器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_014
+  file: "应用界面/test_deepin_devicemanager_014.yaml"
+  name: "查看&quot;主板&quot;信息-1"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"主板"
+    
+    预期结果:
+    1. 
+    2. 页面展示主板的基本信息
+  module: "应用界面"
+  feature: "主板"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_015
+  file: "应用界面/test_deepin_devicemanager_015.yaml"
+  name: "查看&quot;主板&quot;信息-2"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"主板"
+    3. 点击"更多"按钮
+    
+    预期结果:
+    1. 
+    2. 页面展示出主板的详细信息
+    3.
+  module: "应用界面"
+  feature: "主板"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_016
+  file: "应用界面/test_deepin_devicemanager_016.yaml"
+  name: "查看&quot;内存&quot;信息-1"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"内存"
+    
+    预期结果:
+    1. 
+    2. 页面展示内存的基本信息
+  module: "应用界面"
+  feature: "内存"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_017
+  file: "应用界面/test_deepin_devicemanager_017.yaml"
+  name: "查看&quot;内存&quot;信息-2"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"内存"
+    3. 点击"更多"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 页面展示出内存的详细信息
+  module: "应用界面"
+  feature: "内存"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_018
+  file: "应用界面/test_deepin_devicemanager_018.yaml"
+  name: "查看&quot;显示适配器&quot;信息-1"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"显示适配器"
+    
+    预期结果:
+    1. 
+    2. 页面展示显示适配器的基本信息
+  module: "应用界面"
+  feature: "显示适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_019
+  file: "应用界面/test_deepin_devicemanager_019.yaml"
+  name: "查看&quot;显示适配器&quot;信息-2"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"显示适配器"
+    3. 点击"更多"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 页面展示出显示适配器的详细信息
+  module: "应用界面"
+  feature: "显示适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_020
+  file: "应用界面/test_deepin_devicemanager_020.yaml"
+  name: "查看&quot;音频适配器&quot;信息-1"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"音频适配器"
+    
+    预期结果:
+    1. 
+    2. 页面展示音频适配器的基本信息
+  module: "应用界面"
+  feature: "音频适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_021
+  file: "应用界面/test_deepin_devicemanager_021.yaml"
+  name: "查看&quot;音频适配器&quot;信息-2"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"音频适配器"
+    3. 点击"更多"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 页面展示出音频适配器的详细信息
+  module: "应用界面"
+  feature: "音频适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_022
+  file: "应用界面/test_deepin_devicemanager_022.yaml"
+  name: "查看&quot;存储设备&quot;信息-1"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"存储设备"
+    
+    预期结果:
+    1. 
+    2. 页面展示存储设备的基本信息
+  module: "应用界面"
+  feature: "存储设备"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_023
+  file: "应用界面/test_deepin_devicemanager_023.yaml"
+  name: "查看&quot;存储设备&quot;信息-2"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"存储设备"
+    3. 点击"更多"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 页面展示出存储设备的详细信息
+  module: "应用界面"
+  feature: "存储设备"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_024
+  file: "应用界面/test_deepin_devicemanager_024.yaml"
+  name: "查看&quot;电池&quot;信息"
+  description: |
+    前置条件:
+    笔记本电脑显示此项
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"电池"
+    
+    预期结果:
+    1. 
+    2. 页面展示电池的基本信息
+  module: "应用界面"
+  feature: "应用界面"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_025
+  file: "应用界面/test_deepin_devicemanager_025.yaml"
+  name: "查看&quot;蓝牙&quot;信息-1"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"蓝牙"
+    
+    预期结果:
+    1. 
+    2. 页面展示蓝牙设备的基本信息
+  module: "应用界面"
+  feature: "应用界面"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_026
+  file: "应用界面/test_deepin_devicemanager_026.yaml"
+  name: "查看&quot;蓝牙&quot;信息-2"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"蓝牙"
+    3. 点击"更多"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 页面展示出蓝牙设备的详细信息
+  module: "应用界面"
+  feature: "应用界面"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_027
+  file: "应用界面/test_deepin_devicemanager_027.yaml"
+  name: "查看&quot;网络适配器&quot;信息-1"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"网络适配器"
+    
+    预期结果:
+    1. 
+    2. 页面展示网络适配器的基本信息
+  module: "应用界面"
+  feature: "网络适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_028
+  file: "应用界面/test_deepin_devicemanager_028.yaml"
+  name: "查看网络适配器详细信息"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"网络适配器"
+    3. 点击"更多"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 页面展示出网络适配器的详细信息
+  module: "应用界面"
+  feature: "网络适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_029
+  file: "应用界面/test_deepin_devicemanager_029.yaml"
+  name: "查看&quot;键盘&quot;信息-1"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"键盘"
+    
+    预期结果:
+    1. 
+    2. 页面展示键盘的基本信息
+  module: "应用界面"
+  feature: "键盘"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_030
+  file: "应用界面/test_deepin_devicemanager_030.yaml"
+  name: "查看&quot;键盘&quot;信息-2"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"键盘"
+    3. 点击"更多"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 页面展示出键盘的详细信息
+  module: "应用界面"
+  feature: "键盘"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_031
+  file: "应用界面/test_deepin_devicemanager_031.yaml"
+  name: "查看&quot;鼠标&quot;信息-1"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"鼠标"
+    
+    预期结果:
+    1. 
+    2. 页面展示鼠标的基本信息
+  module: "应用界面"
+  feature: "鼠标与指针设备"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_032
+  file: "应用界面/test_deepin_devicemanager_032.yaml"
+  name: "查看&quot;鼠标&quot;信息-2"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"鼠标"
+    3. 点击"更多"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 页面展示出鼠标的详细信息
+  module: "应用界面"
+  feature: "鼠标与指针设备"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_033
+  file: "应用界面/test_deepin_devicemanager_033.yaml"
+  name: "查看&quot;显示设备&quot;信息-1"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"显示设备"
+    
+    预期结果:
+    1. 
+    2. 页面展示显示设备的基本信息
+  module: "应用界面"
+  feature: "显示设备"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_034
+  file: "应用界面/test_deepin_devicemanager_034.yaml"
+  name: "查看&quot;显示设备&quot;信息-2"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"显示设备"
+    3. 点击"更多"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 页面展示出显示设备的详细信息
+  module: "应用界面"
+  feature: "显示设备"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_035
+  file: "应用界面/test_deepin_devicemanager_035.yaml"
+  name: "查看&quot;光驱&quot;信息"
+  description: |
+    前置条件:
+    如设备无光驱目录，可外接光驱设备
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"光驱"
+    
+    预期结果:
+    1. 
+    2. 页面展示光驱的基本信息
+  module: "应用界面"
+  feature: "应用界面"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_036
+  file: "应用界面/test_deepin_devicemanager_036.yaml"
+  name: "查看&quot;扫描仪&quot;信息"
+  description: |
+    前置条件:
+    接入扫描仪设备时显示此项
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"图像设备"
+    
+    预期结果:
+    1. 
+    2. 页面展示扫描仪的基本信息
+  module: "应用界面"
+  feature: "应用界面"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_037
+  file: "应用界面/test_deepin_devicemanager_037.yaml"
+  name: "查看&quot;摄像头&quot;信息-1"
+  description: |
+    前置条件:
+    接入摄像头设备时显示此项
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"摄像头"
+    
+    预期结果:
+    1. 
+    2. 页面展示摄像头的基本信息（本用例不适用服务器类镜像）
+  module: "应用界面"
+  feature: "应用界面"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_038
+  file: "应用界面/test_deepin_devicemanager_038.yaml"
+  name: "查看&quot;摄像头&quot;信息-2"
+  description: |
+    前置条件:
+    接入摄像头设备时显示此项
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 根类目选择"摄像头"
+    3. 点击"更多"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 页面展示出摄像头的详细信息（本用例不适用服务器类镜像）
+  module: "应用界面"
+  feature: "应用界面"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_039
+  file: "应用界面/test_deepin_devicemanager_039.yaml"
+  name: "改变窗口大小"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 拖动上下左右边框改变宽高
+    
+    预期结果:
+    1. 
+    2. 显示正常
+  module: "应用界面"
+  feature: "应用界面"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_040
+  file: "1010、1020/test_deepin_devicemanager_040.yaml"
+  name: "1010/1020-查看“键盘”的信息-1"
+  description: |
+    前置条件:
+    只有单个键盘设备（包括USB键盘、蓝牙键盘）
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 点击“键盘”查看子类目和详细信息
+    
+    预期结果:
+    1. 正常打开设备管理器
+    2. 子类目为隐藏状态，详细信息中显示整体信息（没有的对象不显示）
+  module: "1010、1020"
+  feature: "键盘"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_041
+  file: "1010、1020/test_deepin_devicemanager_041.yaml"
+  name: "1010/1020-查看“键盘”的信息-2"
+  description: |
+    前置条件:
+    键盘设备数量大于1且小于等于4（包括USB键盘、蓝牙键盘）
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 点击“键盘”查看子类目和详细信息
+    3. 点击一条子类目
+    
+    预期结果:
+    1. 正常打开设备管理器
+    2. 子类目中显示每个键盘的基本信息，详细信息中显示每个键盘的整体信息（没有的对象不显示）
+    3. 详细信息中滚动到对应的信息部分
+  module: "1010、1020"
+  feature: "键盘"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_042
+  file: "主菜单/test_deepin_devicemanager_042.yaml"
+  name: "右键菜单-根类目"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 在根类目处右键菜单
+    
+    预期结果:
+    1. 正常打开设备管理器
+    2. 右键菜单中显示“刷新、导出”
+  module: "主菜单"
+  feature: "主菜单"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_043
+  file: "主菜单/test_deepin_devicemanager_043.yaml"
+  name: "右键菜单-子类目-1"
+  description: |
+    前置条件:
+    SP3支持禁用/启用的设备有&quot;音频适配器&quot;、&quot;网络适配器&quot;、&quot;鼠标&quot;、&quot;键盘&quot;、&quot;打印机&quot;
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 选择不可禁用的设备
+    3. 在右侧页面上方列表子类目处右键菜单
+    4. 在右侧页面下方详细信息子类目处右键菜单
+    
+    预期结果:
+    1. 正常打开设备管理器
+    2. 如处理器目录
+    3. 菜单中显示“刷新、导出”
+    4. 菜单中显示“复制、刷新、导出”
+  module: "主菜单"
+  feature: "处理器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_044
+  file: "主菜单/test_deepin_devicemanager_044.yaml"
+  name: "右键菜单-子类目-2"
+  description: |
+    前置条件:
+    SP3支持禁用/启用的设备有&quot;音频适配器&quot;、&quot;网络适配器&quot;、&quot;鼠标&quot;、&quot;键盘&quot;、&quot;打印机&quot;
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 选择可禁用的设备
+    3. 在子类目空白处右键菜单
+    
+    预期结果:
+    1. 正常打开设备管理器
+    2. 
+    3. 菜单中显示“刷新、导出”
+  module: "主菜单"
+  feature: "主菜单"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_045
+  file: "主菜单/test_deepin_devicemanager_045.yaml"
+  name: "右键菜单-子类目-3"
+  description: |
+    前置条件:
+    SP3支持禁用/启用的设备有&quot;音频适配器&quot;、&quot;网络适配器&quot;、&quot;鼠标&quot;、&quot;键盘&quot;、&quot;打印机&quot;
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 选择可禁用的设备
+    3. 子类目选中任一条目右键菜单
+    
+    预期结果:
+    1. 正常打开设备管理器
+    2. 
+    3. 菜单中显示“禁用、刷新、导出”
+  module: "主菜单"
+  feature: "主菜单"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_046
+  file: "主菜单/test_deepin_devicemanager_046.yaml"
+  name: "右键菜单-详细信息"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 在详细信息处右键菜单
+    
+    预期结果:
+    1. 正常打开设备管理器
+    2. 菜单中显示“复制、刷新、导出”
+  module: "主菜单"
+  feature: "主菜单"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_047
+  file: "主菜单/test_deepin_devicemanager_047.yaml"
+  name: "刷新设备信息-根类目"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 在根类目处右键菜单
+    3. 点击“刷新”
+    
+    预期结果:
+    1. 
+    2. 
+    3. 重新加载当前所有设备的信息
+  module: "主菜单"
+  feature: "主菜单"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_048
+  file: "主菜单/test_deepin_devicemanager_048.yaml"
+  name: "刷新设备信息-子类目"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 在子类目处右键菜单
+    3. 点击“刷新”
+    
+    预期结果:
+    1. 
+    2. 
+    3. 重新加载当前所有设备的信息
+  module: "主菜单"
+  feature: "主菜单"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_049
+  file: "主菜单/test_deepin_devicemanager_049.yaml"
+  name: "刷新设备信息-详细信息"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 在详细信息处右键菜单
+    3. 点击“刷新”
+    
+    预期结果:
+    1. 
+    2. 
+    3. 重新加载当前所有设备的信息
+  module: "主菜单"
+  feature: "主菜单"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_050
+  file: "快捷键/test_deepin_devicemanager_050.yaml"
+  name: "刷新设备信息-键盘"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 键盘按F5
+    
+    预期结果:
+    1. 
+    2. 重新加载当前所有设备的信息
+  module: "快捷键"
+  feature: "键盘"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_051
+  file: "主菜单/test_deepin_devicemanager_051.yaml"
+  name: "导出设备信息-根类目"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 在根类目处右键菜单
+    3. 点击“导出”
+    
+    预期结果:
+    1. 
+    2. 
+    3. 导出所有设备信息
+  module: "主菜单"
+  feature: "主菜单"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_052
+  file: "主菜单/test_deepin_devicemanager_052.yaml"
+  name: "导出设备信息-子类目"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 在子类目处右键菜单
+    3. 点击“导出”
+    
+    预期结果:
+    1. 
+    2. 
+    3. 导出所有设备信息
+  module: "主菜单"
+  feature: "主菜单"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_053
+  file: "主菜单/test_deepin_devicemanager_053.yaml"
+  name: "导出设备信息-右键菜单"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 在详细信息处右键菜单
+    3. 点击“导出”
+    
+    预期结果:
+    1. 
+    2. 
+    3. 导出所有设备信息
+  module: "主菜单"
+  feature: "主菜单"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_054
+  file: "快捷键/test_deepin_devicemanager_054.yaml"
+  name: "导出设备信息-键盘"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 键盘按Ctrl+E
+    
+    预期结果:
+    1. 
+    2. 导出所有设备信息
+  module: "快捷键"
+  feature: "键盘"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_055
+  file: "设备信息导出/test_deepin_devicemanager_055.yaml"
+  name: "设备信息导出-txt"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 键盘按Ctrl+E
+    3. 格式选择txt
+    4. 点击"保存"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 
+    4. 导出文件名为“设备信息年月日_时分秒”，格式为txt
+  module: "设备信息导出"
+  feature: "键盘"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_056
+  file: "设备信息导出/test_deepin_devicemanager_056.yaml"
+  name: "设备信息导出-docx"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 键盘按Ctrl+E
+    3. 格式选择docx
+    4. 点击"保存"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 
+    4. 导出文件名为“设备信息年月日_时分秒”，格式为docx
+  module: "设备信息导出"
+  feature: "键盘"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_057
+  file: "设备信息导出/test_deepin_devicemanager_057.yaml"
+  name: "设备信息导出-xls"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 键盘按Ctrl+E
+    3. 格式选择xls
+    4. 点击"保存"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 
+    4. 导出文件名为“设备信息年月日_时分秒”，格式为xls
+  module: "设备信息导出"
+  feature: "键盘"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_058
+  file: "设备信息导出/test_deepin_devicemanager_058.yaml"
+  name: "设备信息导出-html"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 键盘按Ctrl+E
+    3. 格式选择html
+    4. 点击"保存"按钮
+    
+    预期结果:
+    1. 
+    2. 
+    3. 
+    4. 导出文件名为“设备信息年月日_时分秒”，格式为html
+  module: "设备信息导出"
+  feature: "键盘"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_059
+  file: "设备信息导出/test_deepin_devicemanager_059.yaml"
+  name: "查看导出的文件"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 将设备信息导出
+    3. 打开导出的文件
+    
+    预期结果:
+    1. 
+    2. 
+    3. 文件中的设备信息与应用中的设备信息一致
+  module: "设备信息导出"
+  feature: "设备信息导出"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_060
+  file: "主菜单/test_deepin_devicemanager_060.yaml"
+  name: "复制选中信息-1"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 在详细信息处右键菜单
+    3. 点击“复制”
+    4. 打开一个编辑器
+    5. 右键选择“粘贴”
+    
+    预期结果:
+    1. 
+    2. 
+    3. 将对应根类目的设备信息全部复制到剪贴板中
+    4. 
+    5. 粘贴出剪切板的内容
+  module: "主菜单"
+  feature: "主菜单"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_061
+  file: "主菜单/test_deepin_devicemanager_061.yaml"
+  name: "复制选中信息-2"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 在详细信息选中一段内容
+    3. 在选中处右键选择“复制”
+    4. 打开一个编辑器
+    5. 右键选择“粘贴”
+    
+    预期结果:
+    1. 
+    2. 
+    3. 将选中的内容复制到剪贴板中
+    4. 
+    5. 粘贴出剪切板的内容
+  module: "主菜单"
+  feature: "主菜单"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_062
+  file: "授权框/test_deepin_devicemanager_062.yaml"
+  name: "打开设备管理器和间隔一段时间刷新需要授权"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 5分钟后进行刷新操作
+    
+    预期结果:
+    1. 
+    2. 1&2. 弹出授权框
+  module: "授权框"
+  feature: "授权框"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_063
+  file: "授权框/test_deepin_devicemanager_063.yaml"
+  name: "权限密码输入正确才能查看"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器应用，输入正确的权限密码，点击“认证”
+    2. 打开设备管理器应用，输入错误的权限密码，点击“认证”
+    3. 打开设备管理器应用，点击“取消”
+    
+    预期结果:
+    1. 成功打开设备管理器应用
+    2. 提示密码错误
+    3. 取消操作
+  module: "授权框"
+  feature: "授权框"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_064
+  file: "快捷键/test_deepin_devicemanager_064.yaml"
+  name: "通用快捷键使用"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 键入Alt+F4
+    3. 键入Ctrl+C
+    4. 键入Ctrl+A
+    5. 键入Ctrl+Alt+F
+    
+    预期结果:
+    1. 
+    2. 关闭应用
+    3. 复制
+    4. 全选
+    5. 窗口大小切换
+  module: "快捷键"
+  feature: "标题栏"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_065
+  file: "性能测试/test_deepin_devicemanager_065.yaml"
+  name: "打开应用响应时间"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 热启动时间：打开设备管理器应用，测试响应时间
+    2. 冷启动时间：重启测试机器，打开设备管理器应用，测试响应时间
+    
+    预期结果:
+    1. 
+    2. 1&2. 响应时间小于2秒
+  module: "性能测试"
+  feature: "性能测试"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: "skip-性能压测类不支持自动化"
+- id: test_deepin_devicemanager_066
+  file: "性能测试/test_deepin_devicemanager_066.yaml"
+  name: "导出设备信息响应时间"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 选择任一根类目，右击选择导出，导出为任一格式文件，从点击“保存”按钮至导出完成到指定目录下，测试响应时间
+    
+    预期结果:
+    1. 响应时间小于2秒
+  module: "性能测试"
+  feature: "性能测试"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: "skip-性能压测类不支持自动化"
+- id: test_deepin_devicemanager_067
+  file: "兼容性测试/test_deepin_devicemanager_067.yaml"
+  name: "高分屏下修改缩放比测试"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 在高分屏下调节系统缩放比
+    2. 打开设备管理器
+    
+    预期结果:
+    1. 
+    2. 显示正常，无内容截断
+  module: "兼容性测试"
+  feature: "兼容性测试"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_068
+  file: "主菜单/test_deepin_devicemanager_068.yaml"
+  name: "帮助手册文档测试"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 点击主菜单，选择帮助
+    2. 查看帮助手册内容
+    
+    预期结果:
+    1. 打开设备管理器的帮助手册界面
+    2. 文档描述的功能完整、内容正确、易于用户浏览、易于用户理解
+  module: "主菜单"
+  feature: "帮助"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_069
+  file: "兼容性测试/test_deepin_devicemanager_069.yaml"
+  name: "应用多语言兼容性测试-简体中文"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 在中文系统下打开设备管理器应用
+    
+    预期结果:
+    1. 应用功能正常，且文案内容为中文
+  module: "兼容性测试"
+  feature: "兼容性测试"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_070
+  file: "兼容性测试/test_deepin_devicemanager_070.yaml"
+  name: "应用多语言兼容性测试-英文"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 将系统语言改为英文，打开设备管理器应用
+    
+    预期结果:
+    1. 应用功能正常，且文案内容为英文
+  module: "兼容性测试"
+  feature: "兼容性测试"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_071
+  file: "兼容性测试/test_deepin_devicemanager_071.yaml"
+  name: "跟随系统主题"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 修改系统主题
+    
+    预期结果:
+    1. 设备管理器主题跟随系统主题改变
+  module: "兼容性测试"
+  feature: "主题"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_072
+  file: "兼容性测试/test_deepin_devicemanager_072.yaml"
+  name: "跟随系统字体字号"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 修改系统字体字号
+    
+    预期结果:
+    1. 设备管理器字体字号跟随系统字体字号改变，且应用显示正常，无内容截断
+  module: "兼容性测试"
+  feature: "兼容性测试"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_073
+  file: "兼容性测试/test_deepin_devicemanager_073.yaml"
+  name: "双屏支持"
+  description: |
+    前置条件:
+    主机连接两个显示器
+    
+    测试步骤:
+    1. 在双屏模式下检查UI界面
+    2. 在双屏模式下点检基本功能
+    
+    预期结果:
+    1. UI显示正常
+    2. 基本功能正常
+  module: "兼容性测试"
+  feature: "兼容性测试"
+  tags:
+    - "4"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_074
+  file: "操作系统名称/test_deepin_devicemanager_074.yaml"
+  name: "[002]桌面专业版系统名称"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 选择概况
+    
+    预期结果:
+    1. 
+    2. 操作系统显示UnOS Desktop 25 Professional
+  module: "操作系统名称"
+  feature: "002"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_075
+  file: "操作系统名称/test_deepin_devicemanager_075.yaml"
+  name: "桌面个人版系统名称"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 选择概况
+    
+    预期结果:
+    1. 
+    2. 操作系统显示UnionTech OS Desktop 20 Home
+  module: "操作系统名称"
+  feature: "概况"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_076
+  file: "操作系统名称/test_deepin_devicemanager_076.yaml"
+  name: "服务器企业版系统名称"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器
+    2. 选择概况
+    
+    预期结果:
+    1. 
+    2. 1040操作系统显示UnionTech OS Server 20 （1040d）/1041操作系统显示UnionTech OS Server 20 （1041d）;以此类推，1050显示为1050d
+  module: "操作系统名称"
+  feature: "概况"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_077
+  file: "操作系统名称/test_deepin_devicemanager_077.yaml"
+  name: "桌面社区版系统名称（跳转链接）"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器-选择概况
+    
+    预期结果:
+    1. 首页的系统跳转链接，显示为： https://www.deepin.org/zh/
+  module: "操作系统名称"
+  feature: "概况"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_078
+  file: "应用界面/test_deepin_devicemanager_078.yaml"
+  name: "刷新加载设备信息时间"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. amd、龙芯、arm平台，右键点击刷新到加载完设备信息，测试响应时间
+    2. amd、龙芯、arm平台，键盘按F5到加载完设备信息，测试响应时间
+    
+    预期结果:
+    1. 响应时间小于1.8秒
+    2. 响应时间小于1.8秒
+  module: "应用界面"
+  feature: "键盘"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: "skip-性能压测类不支持自动化"
+- id: test_deepin_devicemanager_079
+  file: "性能测试/test_deepin_devicemanager_079.yaml"
+  name: "关闭应用响应时间"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. amd、龙芯、arm平台点击右上角x关闭按钮，测试响应时间
+    
+    预期结果:
+    1. 响应时间小于0.1秒
+  module: "性能测试"
+  feature: "标题栏"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: "skip-性能压测类不支持自动化"
+- id: test_deepin_devicemanager_080
+  file: "兼容性测试/test_deepin_devicemanager_080.yaml"
+  name: "多语言翻译-繁体、正体、维语、藏语"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 将系统语言改为繁体，打开设备管理器应用
+    2. 将系统语言改为正体，打开设备管理器应用
+    3. 将系统语言改为维语，打开设备管理器应用
+    4. 将系统语言改为藏语，打开设备管理器应用
+    
+    预期结果:
+    1. 文案内容为繁体，无显示错误
+    2. 文案内容为正体，无显示错误
+    3. 文案内容为维语，无显示错误
+    4. 文案内容为藏语，无显示错误
+  module: "兼容性测试"
+  feature: "兼容性测试"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_081
+  file: "应用界面/test_deepin_devicemanager_081.yaml"
+  name: "键盘上、下键切换左侧根目录"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器-鼠标左键点击根目录“概况”
+    2. 点击键盘方向下键↓
+    3. 点击键盘方向上键↑
+    
+    预期结果:
+    1. 焦点切换到概况
+    2. 左侧根目录依次向下切换，切换到最后一个不可再继续切换
+    3. 左侧根目录依次向上切换，切换到第一个不可再继续切换
+  module: "应用界面"
+  feature: "概况"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_082
+  file: "应用界面/test_deepin_devicemanager_082.yaml"
+  name: "右侧设备信息跟随根目录切换"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器，鼠标左键点击概况
+    2. 点击键盘上、下键切换根目录
+    
+    预期结果:
+    1. 焦点切换到概况目录
+    2. 右侧详细信息跟随目录更新切换
+  module: "应用界面"
+  feature: "概况"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_083
+  file: "设备禁用/test_deepin_devicemanager_083.yaml"
+  name: "禁用usb鼠标-单个设备（有设备序列号）"
+  description: |
+    前置条件:
+    连接usb鼠标
+    
+    测试步骤:
+    1. 打开设备管理器-切换到鼠标目录
+    2. 详细信息页面点击鼠标右键
+    3. 点击禁用
+    
+    预期结果:
+    1. 右侧显示详细信息
+    2. 右键菜单，展示禁用功能选项
+    3. 界面显示为红色提示语：（禁用）xxx（注：xxx指设备名称）；鼠标不能点击、滑动
+  module: "设备禁用"
+  feature: "鼠标与指针设备"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_084
+  file: "设备启用/test_deepin_devicemanager_084.yaml"
+  name: "启用有设备序列号的usb鼠标"
+  description: |
+    前置条件:
+    连接有设备序列号的usb鼠标，设备已被禁用
+    
+    测试步骤:
+    1. 打开设备管理器-切换到鼠标目录
+    2. 详细信息页面点击鼠标右键
+    3. 点击启用
+    
+    预期结果:
+    1. 右侧显示详细信息
+    2. 右键菜单，展示启用功能选项
+    3. 设备恢复正常使用状态，可以点击、滑动
+  module: "设备启用"
+  feature: "鼠标与指针设备"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_085
+  file: "设备禁用/test_deepin_devicemanager_085.yaml"
+  name: "禁用有设备序列号的蓝牙鼠标"
+  description: |
+    前置条件:
+    连接有设备序列号的蓝牙鼠标
+    
+    测试步骤:
+    1. 打开设备管理器-切换到鼠标目录
+    2. 详细信息页面点击鼠标右键
+    3. 点击禁用
+    
+    预期结果:
+    1. 右侧显示详细信息
+    2. 右键菜单，展示禁用功能选项
+    3. 鼠标不能点击、滑动，界面显示为红色提示语：（禁用）xxx（注：xxx指设备名称）
+  module: "设备禁用"
+  feature: "鼠标与指针设备"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_086
+  file: "设备启用/test_deepin_devicemanager_086.yaml"
+  name: "启用有设备序列号的蓝牙鼠标"
+  description: |
+    前置条件:
+    连接有设备序列号的蓝牙鼠标，设备已被禁用
+    
+    测试步骤:
+    1. 打开设备管理器-切换到鼠标目录
+    2. 详细信息页面点击鼠标右键
+    3. 点击启用
+    
+    预期结果:
+    1. 右侧显示详细信息
+    2. 右键菜单，展示启用功能选项
+    3. 设备恢复正常使用状态，可以点击、滑动
+  module: "设备启用"
+  feature: "鼠标与指针设备"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_087
+  file: "设备禁用/test_deepin_devicemanager_087.yaml"
+  name: "禁用音频适配器"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器-切换到音频适配器目录
+    2. 详细信息页面点击鼠标右键
+    3. 点击禁用
+    4. 禁用后重启电脑，查看设备状态
+    
+    预期结果:
+    1. 右侧显示详细信息
+    2. 右键菜单，展示禁用功能选项
+    3. 设备不可使用，连接耳机，播放音乐无声音输出，界面显示为红色提示语：（禁用）xxx（注：xxx指设备名称）
+    4. 显示为禁用状态，设备信息显示正常
+  module: "设备禁用"
+  feature: "音频适配器"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: "skip-重启类场景需要letmego支持"
+- id: test_deepin_devicemanager_088
+  file: "设备启用/test_deepin_devicemanager_088.yaml"
+  name: "启用音频适配器"
+  description: |
+    前置条件:
+    设备已被禁用
+    
+    测试步骤:
+    1. 打开设备管理器-切换到音频适配器目录
+    2. 详细信息页面点击鼠标右键
+    3. 点击启用
+    
+    预期结果:
+    1. 右侧显示详细信息
+    2. 右键菜单，展示启用功能选项
+    3. 设备恢复正常使用状态，连接耳机，播放音乐有声音输出
+  module: "设备启用"
+  feature: "音频适配器"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_089
+  file: "设备禁用/test_deepin_devicemanager_089.yaml"
+  name: "禁用网络适配器（有线）"
+  description: |
+    前置条件:
+    连接有线网络
+    
+    测试步骤:
+    1. 打开设备管理器-切换到网络适配器目录
+    2. 详细信息页面点击鼠标右键
+    3. 点击禁用
+    
+    预期结果:
+    1. 右侧显示详细信息
+    2. 右键菜单，展示禁用功能选项
+    3. 网络连接断开，进入网址，提示网络不可用，界面显示为红色提示语：（禁用）xxx（注：xxx指设备名称）
+  module: "设备禁用"
+  feature: "网络适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_090
+  file: "设备禁用/test_deepin_devicemanager_090.yaml"
+  name: "禁用网络适配器（无线）"
+  description: |
+    前置条件:
+    外接无线网卡
+    
+    测试步骤:
+    1. 打开设备管理器-切换到网络适配器目录
+    2. 详细信息页面点击鼠标右键
+    3. 点击禁用
+    
+    预期结果:
+    1. 右侧显示详细信息
+    2. 右键菜单，展示禁用功能选项
+    3. 网络连接断开，进入网址，提示网络不可用，界面显示为红色提示语：（禁用）xxx（注：xxx指设备名称）
+  module: "设备禁用"
+  feature: "网络适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_091
+  file: "设备启用/test_deepin_devicemanager_091.yaml"
+  name: "启用网络适配器（有线）"
+  description: |
+    前置条件:
+    设备已被禁用
+    
+    测试步骤:
+    1. 打开设备管理器-切换到网络适配器目录
+    2. 详细信息页面点击鼠标右键
+    3. 点击启用
+    
+    预期结果:
+    1. 右侧显示详细信息
+    2. 右键菜单，展示启用功能选项
+    3. 设备恢复正常使用状态，可以正常进入网址
+  module: "设备启用"
+  feature: "网络适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_092
+  file: "设备启用/test_deepin_devicemanager_092.yaml"
+  name: "启用网络适配器（无线）"
+  description: |
+    前置条件:
+    设备已被禁用
+    
+    测试步骤:
+    1. 打开设备管理器-切换到网络适配器目录
+    2. 详细信息页面点击鼠标右键
+    3. 点击启用
+    
+    预期结果:
+    1. 右侧显示详细信息
+    2. 右键菜单，展示启用功能选项
+    3. 设备恢复正常使用状态，可以正常进入网址
+  module: "设备启用"
+  feature: "网络适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_093
+  file: "设备启用/test_deepin_devicemanager_093.yaml"
+  name: "启用设备后，切换账号"
+  description: |
+    前置条件:
+    控制中心已创建两个账号，网络适配器已被禁用
+    
+    测试步骤:
+    1. 用户A启用网络适配器
+    2. 控制中心-账户-切换到B用户，查看网络适配器状态
+    
+    预期结果:
+    1. 成功启用网络适配器
+    2. 网络适配器依旧是启用状态
+  module: "设备启用"
+  feature: "网络适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_094
+  file: "设备禁用/test_deepin_devicemanager_094.yaml"
+  name: "禁用设备后，切换账号"
+  description: |
+    前置条件:
+    控制中心已创建两个账号
+    
+    测试步骤:
+    1. 用户A禁用网络适配器
+    2. 注销-切换用户-切换到B用户，查看网络适配器状态
+    
+    预期结果:
+    1. 成功禁用网络适配器
+    2. 网络适配器依旧是禁用状态
+  module: "设备禁用"
+  feature: "网络适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: "skip-重启类场景需要letmego支持"
+- id: test_deepin_devicemanager_095
+  file: "设备禁用/test_deepin_devicemanager_095.yaml"
+  name: "禁用设备，详细页面右键菜单显示"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 禁用音频适配器，点击右键菜单
+    
+    预期结果:
+    1. 详细信息页面右键菜单栏中“复制、刷新、导出、启用”菜单高亮显示，更新驱动、卸载驱动菜单置灰
+  module: "设备禁用"
+  feature: "音频适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_096
+  file: "设备禁用/test_deepin_devicemanager_096.yaml"
+  name: "概况不可禁用"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 概况右侧详细信息页面点击右键菜单
+    
+    预期结果:
+    1. 右键菜单，无禁用功能选项，显示“复制、刷新、导出”菜单
+  module: "设备禁用"
+  feature: "概况"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_097
+  file: "设备禁用/test_deepin_devicemanager_097.yaml"
+  name: "处理器不可禁用-单个处理器"
+  description: |
+    前置条件:
+    单个处理器
+    
+    测试步骤:
+    1. 处理器右侧详细信息页面点击右键菜单
+    
+    预期结果:
+    1. 右键菜单，无禁用功能选项
+  module: "设备禁用"
+  feature: "处理器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_098
+  file: "设备禁用/test_deepin_devicemanager_098.yaml"
+  name: "处理器不可禁用-多个处理器"
+  description: |
+    前置条件:
+    多个处理器
+    
+    测试步骤:
+    1. 点击右侧顶部列表，点击鼠标右键
+    2. 点击右侧下方详细信息，点击鼠标右键
+    
+    预期结果:
+    1. 右键菜单，显示刷新、导出菜单
+    2. 右键菜单，显示“复制、刷新、导出”菜单
+  module: "设备禁用"
+  feature: "处理器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_099
+  file: "设备禁用/test_deepin_devicemanager_099.yaml"
+  name: "[004]主板不可禁用"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 主板右侧详细信息页面点击右键菜单
+    
+    预期结果:
+    1. 右键菜单，无禁用功能选项
+  module: "设备禁用"
+  feature: "004"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_100
+  file: "设备禁用/test_deepin_devicemanager_100.yaml"
+  name: "[005]内存不可禁用"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 内存右侧详细信息页面点击右键菜单
+    
+    预期结果:
+    1. 右键菜单，无禁用功能选项
+  module: "设备禁用"
+  feature: "005"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_101
+  file: "设备禁用/test_deepin_devicemanager_101.yaml"
+  name: "蓝牙键盘不可禁用"
+  description: |
+    前置条件:
+    外接蓝牙键盘
+    
+    测试步骤:
+    1. 键盘右侧详细信息页面点击右键菜单
+    
+    预期结果:
+    1. 右键菜单，无禁用功能选项
+  module: "设备禁用"
+  feature: "键盘"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_102
+  file: "设备禁用/test_deepin_devicemanager_102.yaml"
+  name: "存储设备-U盘不可禁用"
+  description: |
+    前置条件:
+    外接U盘
+    
+    测试步骤:
+    1. 存储设备右侧详细信息页面点击右键菜单
+    
+    预期结果:
+    1. 右键菜单，无禁用功能选项
+  module: "设备禁用"
+  feature: "存储设备"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_103
+  file: "设备禁用/test_deepin_devicemanager_103.yaml"
+  name: "存储设备-移动硬盘不可禁用"
+  description: |
+    前置条件:
+    外接移动硬盘
+    
+    测试步骤:
+    1. 存储设备右侧详细信息页面点击右键菜单
+    
+    预期结果:
+    1. 右键菜单，无禁用功能选项
+  module: "设备禁用"
+  feature: "存储设备"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_104
+  file: "设备禁用/test_deepin_devicemanager_104.yaml"
+  name: "[007]显示适配器不可禁用"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 显示适配器右侧详细信息页面点击右键菜单
+    
+    预期结果:
+    1. 右键菜单，无禁用功能选项
+  module: "设备禁用"
+  feature: "007"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_105
+  file: "设备禁用/test_deepin_devicemanager_105.yaml"
+  name: "[008]显示设备不可禁用"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 显示设备右侧详细信息页面点击右键菜单
+    
+    预期结果:
+    1. 右键菜单，无禁用功能选项
+  module: "设备禁用"
+  feature: "008"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_106
+  file: "设备禁用/test_deepin_devicemanager_106.yaml"
+  name: "根目录右键菜单显示"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 鼠标放置在左侧根目录-点击鼠标右键
+    
+    预期结果:
+    1. 显示导出、刷新菜单
+  module: "设备禁用"
+  feature: "鼠标与指针设备"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_107
+  file: "设备禁用/test_deepin_devicemanager_107.yaml"
+  name: "右侧详细信息页面右键菜单显示-支持驱动更新、卸载"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 切换显示适配器、音频适配器、网络适配器、鼠标、键盘，右侧详细信息页面-点击鼠标右键
+    
+    预期结果:
+    1. 显示复制、禁用（启用）、刷新、导出、更新驱动、卸载驱动（显示适配器、键盘不支持禁用）
+  module: "设备禁用"
+  feature: "显示适配器"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_108
+  file: "设备展示信息优化/test_deepin_devicemanager_108.yaml"
+  name: "存储设备信息优化"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 切换到存储设备，查看右侧详细信息显示
+    
+    预期结果:
+    1. 详细信息中隐藏“通电时间、通电次数”信息
+  module: "设备展示信息优化"
+  feature: "存储设备"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_109
+  file: "设备展示信息优化/test_deepin_devicemanager_109.yaml"
+  name: "键盘信息优化"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 切换到键盘，查看右侧详细信息显示
+    
+    预期结果:
+    1. “最大功率”更名为：最大电流
+  module: "设备展示信息优化"
+  feature: "键盘"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_110
+  file: "设备展示信息优化/test_deepin_devicemanager_110.yaml"
+  name: "鼠标信息优化"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 切换到鼠标，查看右侧详细信息显示
+    
+    预期结果:
+    1. “最大功率”更名为：最大电流
+  module: "设备展示信息优化"
+  feature: "鼠标与指针设备"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_111
+  file: "设备展示信息优化/test_deepin_devicemanager_111.yaml"
+  name: "网络适配器信息优化-速度"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 切换到网络适配器，查看右侧详细信息显示
+    
+    预期结果:
+    1. “速度”修改为：协商速率
+  module: "设备展示信息优化"
+  feature: "网络适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_112
+  file: "设备展示信息优化/test_deepin_devicemanager_112.yaml"
+  name: "网络适配器信息优化-容量"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 切换到网络适配器，查看右侧详细信息显示
+    
+    预期结果:
+    1. “容量”修改为：最大速率
+  module: "设备展示信息优化"
+  feature: "网络适配器"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_113
+  file: "设备展示信息优化/test_deepin_devicemanager_113.yaml"
+  name: "网络适配器信息优化-内存"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 切换到网络适配器，查看右侧详细信息显示
+    
+    预期结果:
+    1. ‘内存’修改为：内存地址
+  module: "设备展示信息优化"
+  feature: "内存"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_114
+  file: "设备展示信息优化/test_deepin_devicemanager_114.yaml"
+  name: "音频适配器信息优化"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 切换到音频适配器，查看右侧详细信息显示
+    
+    预期结果:
+    1. ‘内存’修改为：内存地址
+  module: "设备展示信息优化"
+  feature: "内存"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_115
+  file: "兼容性性能/test_deepin_devicemanager_115.yaml"
+  name: "调节系统字号为最小-应用界面显示"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 控制中心-个性化-字体-切换字号为11
+    2. 打开设备管理器-查看应用各页面显示
+    
+    预期结果:
+    1. 成功切换字号
+    2. 应用界面显示正常，无截断
+  module: "兼容性性能"
+  feature: "兼容性性能"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_116
+  file: "兼容性性能/test_deepin_devicemanager_116.yaml"
+  name: "调节系统字号为最大-应用界面显示"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 控制中心-个性化-字体-切换字号为20
+    2. 打开设备管理器-查看应用各页面显示
+    
+    预期结果:
+    1. 成功切换字号
+    2. 应用界面显示正常，无截断
+  module: "兼容性性能"
+  feature: "兼容性性能"
+  tags:
+    - "4"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_117
+  file: "兼容性性能/test_deepin_devicemanager_117.yaml"
+  name: "切换系统字体-应用界面显示"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 控制中心-个性化-字体-切换任意一字体
+    2. 打开设备管理器-查看应用各页面显示
+    
+    预期结果:
+    1. 成功切换字体
+    2. 应用界面显示正常，无截断
+  module: "兼容性性能"
+  feature: "兼容性性能"
+  tags:
+    - "4"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_118
+  file: "兼容性性能/test_deepin_devicemanager_118.yaml"
+  name: "切换主题-深色"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器，主菜单，主题，切换为深色
+    
+    预期结果:
+    1. 应用各界面显示为深色
+  module: "兼容性性能"
+  feature: "主题"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_119
+  file: "兼容性性能/test_deepin_devicemanager_119.yaml"
+  name: "切换主题-浅色"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器，主菜单，主题，切换为浅色
+    
+    预期结果:
+    1. 应用各界面显示为浅色
+  module: "兼容性性能"
+  feature: "主题"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_120
+  file: "兼容性性能/test_deepin_devicemanager_120.yaml"
+  name: "切换主题-跟随主题"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 打开设备管理器，主菜单，主题，切换为跟随系统
+    
+    预期结果:
+    1. 应用各界面跟随系统颜色显示
+  module: "兼容性性能"
+  feature: "主题"
+  tags:
+    - "L3"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_121
+  file: "驱动更新(本地ko格式文件)/test_deepin_devicemanager_121.yaml"
+  name: "鉴权弹窗-输入错误密码"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 更新驱动，选择驱动文件，点击更新
+    2. 输入错误密码，点击确定
+    
+    预期结果:
+    1. 弹出鉴权弹窗
+    2. 提示密码验证失败，还可以尝试x次
+  module: "驱动更新（本地ko格式文件）"
+  feature: "驱动更新（本地ko格式文件）"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_122
+  file: "兼容性性能/test_deepin_devicemanager_122.yaml"
+  name: "安全扫描"
+  description: |
+    前置条件:
+    
+    测试步骤:
+    1. 使用安全扫描工具扫描
+    
+    预期结果:
+    1. 没有不符合公司标准的安全漏洞
+  module: "兼容性性能"
+  feature: "兼容性性能"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_123
+  file: "唤醒功能/test_deepin_devicemanager_123.yaml"
+  name: "鼠标-wakeup参数为enabled,设备禁用"
+  description: |
+    前置条件:
+    wakeup文件参数为enabled,设备禁用
+    
+    测试步骤:
+    1. 打开设备管理器-鼠标，选择一个鼠标设备-右键
+    
+    预期结果:
+    1. 右键菜单列表“允许唤起电脑”置灰，且不可操作
+  module: "唤醒功能"
+  feature: "鼠标与指针设备"
+  tags:
+    - "L2"
+  app: "deepin-devicemanager"
+  skip: null
+- id: test_deepin_devicemanager_124
+  file: "唤醒功能/test_deepin_devicemanager_124.yaml"
+  name: "有线鼠标/笔记本外接鼠标-唤起"
+  description: |
+    前置条件:
+    wakeup文件参数为enabled,设备未禁用
+    
+    测试步骤:
+    1. 打开设备管理器-鼠标，选择一个有线鼠标设备-右键
+    2. 选择“允许唤起电脑”
+    3. 电脑待机
+    4. 鼠标左击/右击/中键/晃动/滚动
+    
+    预期结果:
+    1. 
+    2. 右键菜单列表“允许唤起电脑”勾选状态
+    3. 
+    4. 电脑唤起，点亮屏幕
+  module: "唤醒功能"
+  feature: "鼠标与指针设备"
+  tags:
+    - "L1"
+  app: "deepin-devicemanager"
+  skip: null

@@ -1,0 +1,44 @@
+name: "通用快捷键使用"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 打开设备管理器
+  2. 键入Alt+F4
+  3. 键入Ctrl+C
+  4. 键入Ctrl+A
+  5. 键入Ctrl+Alt+F
+  
+  预期结果:
+  1. 
+  2. 关闭应用
+  3. 复制
+  4. 全选
+  5. 窗口大小切换
+module: "快捷键"
+feature: "标题栏"
+tags:
+  - "L3"
+vars:
+  xlsx_id: "1587455"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "点击关闭按钮"
+    action: element_action
+    ref: titlebar_close_button
+    do: "click"
+    wait_after: 300
+  - name: "验证应用已关闭"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_not_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

@@ -1,0 +1,69 @@
+name: "右键菜单-子类目-3"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  SP3支持禁用/启用的设备有&quot;音频适配器&quot;、&quot;网络适配器&quot;、&quot;鼠标&quot;、&quot;键盘&quot;、&quot;打印机&quot;
+  
+  测试步骤:
+  1. 打开设备管理器
+  2. 选择可禁用的设备
+  3. 子类目选中任一条目右键菜单
+  
+  预期结果:
+  1. 正常打开设备管理器
+  2. 
+  3. 菜单中显示“禁用、刷新、导出”
+module: "主菜单"
+feature: "主菜单"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587493"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "选择音频适配器分类"
+    action: element_action
+    ref: category_audio
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "音频适配器"
+  - name: "选择网络适配器分类"
+    action: element_action
+    ref: category_network
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "网络适配器"
+  - name: "选择鼠标与指针设备分类"
+    action: element_action
+    ref: category_mouse
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "鼠标与指针设备"
+  - name: "验证分类切换后应用仍可交互"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

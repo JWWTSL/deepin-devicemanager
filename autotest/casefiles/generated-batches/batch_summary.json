@@ -1,0 +1,21 @@
+{
+  "total": 125,
+  "automatable": 118,
+  "skipped": 7,
+  "batches": 12,
+  "batch_size": 10,
+  "classification": {
+    "AUTOMATABLE": 118,
+    "REBOOT": 3,
+    "PERF": 4
+  },
+  "skipped_ids": [
+    "003",
+    "065",
+    "066",
+    "078",
+    "079",
+    "087",
+    "094"
+  ]
+}

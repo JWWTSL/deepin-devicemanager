@@ -1,0 +1,49 @@
+name: "刷新加载设备信息时间"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. amd、龙芯、arm平台，右键点击刷新到加载完设备信息，测试响应时间
+  2. amd、龙芯、arm平台，键盘按F5到加载完设备信息，测试响应时间
+  
+  预期结果:
+  1. 响应时间小于1.8秒
+  2. 响应时间小于1.8秒
+module: "应用界面"
+feature: "键盘"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587347"
+  case_type: "性能测试"
+skip: "skip-性能压测类不支持自动化"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "选择键盘分类"
+    action: element_action
+    ref: category_keyboard
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "键盘"
+  - name: "验证分类切换后应用仍可交互"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

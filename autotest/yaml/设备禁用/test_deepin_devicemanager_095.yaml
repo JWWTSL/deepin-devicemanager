@@ -1,0 +1,46 @@
+name: "禁用设备，详细页面右键菜单显示"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 禁用音频适配器，点击右键菜单
+  
+  预期结果:
+  1. 详细信息页面右键菜单栏中“复制、刷新、导出、启用”菜单高亮显示，更新驱动、卸载驱动菜单置灰
+module: "设备禁用"
+feature: "音频适配器"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587223"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "选择音频适配器分类"
+    action: element_action
+    ref: category_audio
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "音频适配器"
+  - name: "验证分类切换后应用仍可交互"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

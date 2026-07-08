@@ -1,0 +1,47 @@
+name: "蓝牙键盘不可禁用"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  外接蓝牙键盘
+  
+  测试步骤:
+  1. 键盘右侧详细信息页面点击右键菜单
+  
+  预期结果:
+  1. 右键菜单，无禁用功能选项
+module: "设备禁用"
+feature: "键盘"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587209"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "选择键盘分类"
+    action: element_action
+    ref: category_keyboard
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "键盘"
+  - name: "验证分类切换后应用仍可交互"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

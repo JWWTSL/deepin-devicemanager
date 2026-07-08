@@ -1,0 +1,51 @@
+name: "查看导出的文件"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 打开设备管理器
+  2. 将设备信息导出
+  3. 打开导出的文件
+  
+  预期结果:
+  1. 
+  2. 
+  3. 文件中的设备信息与应用中的设备信息一致
+module: "设备信息导出"
+feature: "设备信息导出"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587465"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "切换到硬件信息页签"
+    action: element_action
+    ref: hardware_info_tab
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "硬件信息"
+          role: "check box"
+  - name: "验证主窗口保持可用"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

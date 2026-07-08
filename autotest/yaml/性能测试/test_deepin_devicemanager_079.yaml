@@ -1,0 +1,37 @@
+name: "关闭应用响应时间"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. amd、龙芯、arm平台点击右上角x关闭按钮，测试响应时间
+  
+  预期结果:
+  1. 响应时间小于0.1秒
+module: "性能测试"
+feature: "标题栏"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587345"
+  case_type: "性能测试"
+skip: "skip-性能压测类不支持自动化"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "点击关闭按钮"
+    action: element_action
+    ref: titlebar_close_button
+    do: "click"
+    wait_after: 300
+  - name: "验证应用已关闭"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_not_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

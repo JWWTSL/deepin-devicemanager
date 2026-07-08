@@ -1,0 +1,49 @@
+name: "窗口可以最大化且能还原"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 点击界面右上角的“最大化”按钮
+  2. 点击界面右上角的“向下还原”按钮
+  
+  预期结果:
+  1. 设备管理器窗口被最大化
+  2. 设备管理器窗口被还原至初始窗口
+module: "标题栏"
+feature: "标题栏"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587735"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "点击最大化按钮"
+    action: element_action
+    ref: titlebar_max_button
+    do: "click"
+    wait_after: 300
+  - name: "再次点击标题栏按钮进行还原"
+    action: element_action
+    ref: titlebar_max_button
+    do: "click"
+    wait_after: 300
+  - name: "验证窗口可恢复使用"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

@@ -1,0 +1,135 @@
+# Element registry for deepin-devicemanager
+app: deepin-devicemanager
+vars:
+  APP_PATH: deepin-devicemanager
+
+elements:
+  main_window:
+    name: DMainWindow
+    role: frame
+
+  titlebar_menu_button:
+    name: DTitlebarDWindowOptionButton
+    role: button
+
+  titlebar_min_button:
+    name: DTitlebarDWindowMinButton
+    role: button
+
+  titlebar_max_button:
+    name: DTitlebarDWindowMaxButton
+    role: button
+
+  titlebar_close_button:
+    name: DTitlebarDWindowCloseButton
+    role: button
+
+  hardware_info_tab:
+    name: 硬件信息
+    role: check box
+
+  driver_management_tab:
+    name: 驱动管理
+    role: check box
+
+  retry_button:
+    name: 重新检测
+    role: button
+
+  dialog_confirm_button:
+    name: 确 定
+    role: button
+
+  dialog_feedback_button:
+    name: 反馈
+    role: button
+
+  category_overview:
+    name: 概况
+    role: list item
+
+  category_cpu:
+    name: 处理器
+    role: list item
+
+  category_motherboard:
+    name: 主板
+    role: list item
+
+  category_memory:
+    name: 内存
+    role: list item
+
+  category_gpu:
+    name: 显示适配器
+    role: list item
+
+  category_audio:
+    name: 音频适配器
+    role: list item
+
+  category_storage:
+    name: 存储设备
+    role: list item
+
+  category_network:
+    name: 网络适配器
+    role: list item
+
+  category_mouse:
+    name: 鼠标与指针设备
+    role: list item
+
+  category_keyboard:
+    name: 键盘
+    role: list item
+
+  category_display:
+    name: 显示设备
+    role: list item
+
+  category_printer:
+    name: 打印机
+    role: list item
+
+  driver_install:
+    name: 驱动安装
+    role: list item
+
+  driver_backup:
+    name: 驱动备份
+    role: list item
+
+  driver_restore:
+    name: 驱动还原
+    role: list item
+
+  main_menu_theme_light:
+    name: DTitlebarDWindowOptionButton
+    role: button
+    menu: [主题, 浅色]
+
+  main_menu_theme_dark:
+    name: DTitlebarDWindowOptionButton
+    role: button
+    menu: [主题, 深色]
+
+  main_menu_theme_system:
+    name: DTitlebarDWindowOptionButton
+    role: button
+    menu: [主题, 跟随系统]
+
+  main_menu_help:
+    name: DTitlebarDWindowOptionButton
+    role: button
+    menu: [帮助]
+
+  main_menu_about:
+    name: DTitlebarDWindowOptionButton
+    role: button
+    menu: [关于]
+
+  main_menu_exit:
+    name: DTitlebarDWindowOptionButton
+    role: button
+    menu: [退出]

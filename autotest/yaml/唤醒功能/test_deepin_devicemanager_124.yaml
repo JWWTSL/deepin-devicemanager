@@ -1,0 +1,53 @@
+name: "有线鼠标/笔记本外接鼠标-唤起"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  wakeup文件参数为enabled,设备未禁用
+  
+  测试步骤:
+  1. 打开设备管理器-鼠标，选择一个有线鼠标设备-右键
+  2. 选择“允许唤起电脑”
+  3. 电脑待机
+  4. 鼠标左击/右击/中键/晃动/滚动
+  
+  预期结果:
+  1. 
+  2. 右键菜单列表“允许唤起电脑”勾选状态
+  3. 
+  4. 电脑唤起，点亮屏幕
+module: "唤醒功能"
+feature: "鼠标与指针设备"
+tags:
+  - "L1"
+vars:
+  xlsx_id: "1586733"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "选择鼠标与指针设备分类"
+    action: element_action
+    ref: category_mouse
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "鼠标与指针设备"
+  - name: "验证分类切换后应用仍可交互"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

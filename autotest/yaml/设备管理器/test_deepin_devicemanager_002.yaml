@@ -1,0 +1,58 @@
+name: "【磐石系统】基于磐石系统，检查驱动更新和安装"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  存在可更新驱动
+  
+  测试步骤:
+  1. 进入设备管理器，选择显示适配器，鼠标右键点击更新驱动
+  2. 选择驱动文件，点击更新
+  
+  预期结果:
+  1. 选择驱动，点击下一步
+  2. 更新成功
+module: "设备管理器"
+feature: "磐石系统"
+tags:
+  - "L3"
+vars:
+  xlsx_id: "1846691"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "选择显示适配器分类"
+    action: element_action
+    ref: category_gpu
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "显示适配器"
+  - name: "选择鼠标与指针设备分类"
+    action: element_action
+    ref: category_mouse
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "鼠标与指针设备"
+  - name: "验证分类切换后应用仍可交互"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

@@ -1,0 +1,55 @@
+name: "主菜单中主题可以改变"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 点击主菜单，选择主题
+  2. 在主题中选择浅色
+  3. 在主题中选择深色
+  4. 在主题中选择跟随系统
+  
+  预期结果:
+  1. 默认“跟随系统”
+  2. 主题变为浅色主题
+  3. 主题变为深色主题
+  4. 主题跟随系统
+module: "主菜单"
+feature: "主题"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587731"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "切换到浅色主题"
+    action: main_menu_comb
+    ref: main_menu_theme_light
+    wait: 0.3
+  - name: "切换到深色主题"
+    action: main_menu_comb
+    ref: main_menu_theme_dark
+    wait: 0.3
+  - name: "切换到跟随系统主题"
+    action: main_menu_comb
+    ref: main_menu_theme_system
+    wait: 0.3
+  - name: "验证主题切换操作执行完成"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

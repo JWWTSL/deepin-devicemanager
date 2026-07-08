@@ -1,0 +1,45 @@
+name: "【驱动管理】检查帮助手册中不显示驱动管理模块的描述"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 进入设备管理器，点击主菜单-帮助
+  2. 检查设备管理器的帮助手册内容
+  3. 检查设备管理器的帮助手册中的配图
+  
+  预期结果:
+  1. 进入帮助手册模块
+  2. 不包含驱动管理模块的描述
+  3. 配图中都不包含驱动管理模块
+module: "设备管理器"
+feature: "驱动管理"
+tags:
+  - "L3"
+vars:
+  xlsx_id: "1957839"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "打开帮助菜单项"
+    action: main_menu_comb
+    ref: main_menu_help
+    wait: 0.3
+  - name: "等待帮助动作完成"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

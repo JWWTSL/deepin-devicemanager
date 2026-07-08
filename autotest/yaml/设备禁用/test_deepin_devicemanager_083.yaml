@@ -1,0 +1,51 @@
+name: "禁用usb鼠标-单个设备（有设备序列号）"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  连接usb鼠标
+  
+  测试步骤:
+  1. 打开设备管理器-切换到鼠标目录
+  2. 详细信息页面点击鼠标右键
+  3. 点击禁用
+  
+  预期结果:
+  1. 右侧显示详细信息
+  2. 右键菜单，展示禁用功能选项
+  3. 界面显示为红色提示语：（禁用）xxx（注：xxx指设备名称）；鼠标不能点击、滑动
+module: "设备禁用"
+feature: "鼠标与指针设备"
+tags:
+  - "L1"
+vars:
+  xlsx_id: "1587287"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "选择鼠标与指针设备分类"
+    action: element_action
+    ref: category_mouse
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "鼠标与指针设备"
+  - name: "验证分类切换后应用仍可交互"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

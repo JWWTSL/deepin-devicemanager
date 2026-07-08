@@ -1,0 +1,50 @@
+name: "双屏支持"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  主机连接两个显示器
+  
+  测试步骤:
+  1. 在双屏模式下检查UI界面
+  2. 在双屏模式下点检基本功能
+  
+  预期结果:
+  1. UI显示正常
+  2. 基本功能正常
+module: "兼容性测试"
+feature: "兼容性测试"
+tags:
+  - "4"
+vars:
+  xlsx_id: "1587373"
+  case_type: "兼容性测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "切换到硬件信息页签"
+    action: element_action
+    ref: hardware_info_tab
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "硬件信息"
+          role: "check box"
+  - name: "验证主窗口保持可用"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

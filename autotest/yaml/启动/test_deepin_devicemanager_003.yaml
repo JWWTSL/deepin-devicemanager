@@ -1,0 +1,58 @@
+name: "[001]能够正常启动应用"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 双击桌面应用图标
+  2. 右击桌面应用图标，点击“打开”
+  3. 打开启动器，点击应用图标
+  4. 打开启动器，右击应用图标，点击“打开”
+  5. 在终端输入命令：deepin-devicemanager,按回车键
+  6. 打开启动器，右击应用图标，点击“开机自动启动”,重启电脑
+  
+  预期结果:
+  1. 
+  2. 
+  3. 
+  4. 
+  5. 
+  6. 重启电脑后应用自动打开
+module: "启动"
+feature: "001"
+tags:
+  - "L1"
+vars:
+  xlsx_id: "1587739"
+  case_type: "功能测试"
+skip: "skip-重启类场景需要letmego支持"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "切换到硬件信息页签"
+    action: element_action
+    ref: hardware_info_tab
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "硬件信息"
+          role: "check box"
+  - name: "验证主窗口保持可用"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

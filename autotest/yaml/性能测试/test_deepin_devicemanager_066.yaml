@@ -1,0 +1,48 @@
+name: "导出设备信息响应时间"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 选择任一根类目，右击选择导出，导出为任一格式文件，从点击“保存”按钮至导出完成到指定目录下，测试响应时间
+  
+  预期结果:
+  1. 响应时间小于2秒
+module: "性能测试"
+feature: "性能测试"
+tags:
+  - "L3"
+vars:
+  xlsx_id: "1587447"
+  case_type: "性能测试"
+skip: "skip-性能压测类不支持自动化"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "切换到硬件信息页签"
+    action: element_action
+    ref: hardware_info_tab
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "硬件信息"
+          role: "check box"
+  - name: "验证主窗口保持可用"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

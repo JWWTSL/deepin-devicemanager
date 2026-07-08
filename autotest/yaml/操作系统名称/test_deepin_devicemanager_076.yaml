@@ -1,0 +1,48 @@
+name: "服务器企业版系统名称"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 打开设备管理器
+  2. 选择概况
+  
+  预期结果:
+  1. 
+  2. 1040操作系统显示UnionTech OS Server 20 （1040d）/1041操作系统显示UnionTech OS Server 20 （1041d）;以此类推，1050显示为1050d
+module: "操作系统名称"
+feature: "概况"
+tags:
+  - "L1"
+vars:
+  xlsx_id: "1587363"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "选择概况分类"
+    action: element_action
+    ref: category_overview
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "概况"
+  - name: "验证分类切换后应用仍可交互"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

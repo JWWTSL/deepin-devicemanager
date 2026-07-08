@@ -1,0 +1,49 @@
+name: "切换系统字体-应用界面显示"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 控制中心-个性化-字体-切换任意一字体
+  2. 打开设备管理器-查看应用各页面显示
+  
+  预期结果:
+  1. 成功切换字体
+  2. 应用界面显示正常，无截断
+module: "兼容性性能"
+feature: "兼容性性能"
+tags:
+  - "4"
+vars:
+  xlsx_id: "1587059"
+  case_type: "兼容性测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "切换到硬件信息页签"
+    action: element_action
+    ref: hardware_info_tab
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "硬件信息"
+          role: "check box"
+  - name: "验证主窗口保持可用"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop

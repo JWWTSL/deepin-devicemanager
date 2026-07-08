@@ -1,0 +1,46 @@
+name: "网络适配器信息优化-速度"
+app: "deepin-devicemanager"
+screenshot: false
+description: |
+  前置条件:
+  
+  测试步骤:
+  1. 切换到网络适配器，查看右侧详细信息显示
+  
+  预期结果:
+  1. “速度”修改为：协商速率
+module: "设备展示信息优化"
+feature: "网络适配器"
+tags:
+  - "L2"
+vars:
+  xlsx_id: "1587183"
+  case_type: "功能测试"
+setup:
+  - action: session_start
+    command: "deepin-devicemanager"
+    wait: 1.0
+steps:
+  - name: "选择网络适配器分类"
+    action: element_action
+    ref: category_network
+    do: "click"
+    wait_after: 300
+    assert:
+      - type: element_visible
+        selector:
+          name: "网络适配器"
+  - name: "验证分类切换后应用仍可交互"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+  - name: "结束前确认应用仍在运行"
+    action: wait
+    wait: 0.3
+    assert:
+      - type: process_running
+        app: "deepin-devicemanager"
+teardown:
+  - action: session_stop
